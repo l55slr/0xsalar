@@ -31,6 +31,40 @@ function PlatformSvg({ kind }: { kind: PlatformKind }) {
     );
   }
 
+  if (kind === "email") {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+        className="block h-[13.5px] w-[13.5px]"
+      >
+        <rect
+          width="18"
+          height="14"
+          x="3"
+          y="5"
+          rx="2"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+        />
+        <path
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          d="m3 7 9 6 9-6"
+        />
+      </svg>
+    );
+  }
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -66,8 +100,12 @@ export function PlatformIcons({ platforms }: { platforms: PlatformLink[] }) {
           )}
           <a
             href={platform.url}
-            target="_blank"
-            rel="noopener noreferrer me"
+            target={platform.url.startsWith("mailto:") ? undefined : "_blank"}
+            rel={
+              platform.url.startsWith("mailto:")
+                ? "me"
+                : "noopener noreferrer me"
+            }
             aria-label={platform.name}
             title={platform.name}
             className="relative -m-[5px] inline-flex items-center justify-center p-[5px] text-[#666] transition-[color,transform] duration-150 hover:-translate-y-px hover:text-[#111] dark:text-[#888] dark:hover:text-[#ededed]"

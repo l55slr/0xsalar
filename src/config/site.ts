@@ -5,7 +5,7 @@ export interface ProjectItem {
   previewImage?: string;
 }
 
-export type PlatformKind = "github" | "x";
+export type PlatformKind = "github" | "x" | "email";
 
 export interface PlatformLink {
   name: string;
@@ -47,6 +47,11 @@ export const siteConfig = {
       name: "X (Twitter)",
       url: "https://x.com/0xsalar_",
       icon: "x",
+    },
+    {
+      name: "Email",
+      url: "mailto:salaradel12@icloud.com",
+      icon: "email",
     },
   ] satisfies PlatformLink[],
 };
