@@ -51,6 +51,7 @@ export function ModeToggler({
       size="icon"
       className={className}
       onClick={toggle}
+      suppressHydrationWarning
       aria-label={
         resolvedTheme === "dark" ? "switch to light mode" : "switch to dark mode"
       }
