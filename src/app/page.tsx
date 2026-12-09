@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { PlatformIcons } from "@/components/platform-icons";
-import { ProjectLink } from "@/components/project-link";
+import { ProjectList } from "@/components/project-list";
 import { GitHubCalendar } from "@/components/ui/github-map";
 import { ModeToggler } from "@/components/ui/mode-toggler";
 import { siteConfig } from "@/config/site";
@@ -35,14 +35,7 @@ export default function HomePage() {
         </p>
 
         {siteConfig.projects.length > 0 && (
-          <ul
-            aria-label="Projects"
-            className="mb-4 list-none text-[13px] leading-[1.6] text-[#555] dark:text-[#a1a1a1]"
-          >
-            {siteConfig.projects.map((project) => (
-              <ProjectLink key={project.url} project={project} />
-            ))}
-          </ul>
+          <ProjectList projects={siteConfig.projects} />
         )}
 
         <div className="mt-3">
