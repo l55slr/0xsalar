@@ -31,7 +31,7 @@ export const siteConfig = {
   projects: [
     {
       title: "0xsalar",
-      url: "https://github.com/l55slr/0xsalar",
+      url: "https://0xsalar.vercel.app",
       description:
         "Minimalist personal website built with Next.js and TypeScript.",
     },
