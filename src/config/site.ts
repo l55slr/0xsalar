@@ -17,15 +17,15 @@ export const siteConfig = {
   name: "Salar",
   title: "Salar",
   description:
-    "Hi. Am Salar a software engineer who build almost comes on his mind",
+    "Hi, I'm Salar, a software engineer who builds almost anything that comes to mind.",
   githubUsername: "l55slr",
   xUsername: "0xsalar_",
 
   bio: {
-    prefix: "Hi. Am ",
+    prefix: "Hi, I'm ",
     name: "Salar",
     nameUrl: "https://x.com/0xsalar_",
-    suffix: " a software engineer who build almost comes on his mind",
+    suffix: " a software engineer who builds almost anything that comes to mind",
   },
 
   projects: [
