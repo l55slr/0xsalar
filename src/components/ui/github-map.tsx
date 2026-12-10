@@ -158,17 +158,26 @@ const DEFAULT_LABELS: Required<GitHubCalendarLabels> = {
   ],
 };
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
-const monthFormat = new Intl.DateTimeFormat("en-GB", {
-  month: "short",
-  timeZone: "UTC",
-});
+const MONTH_LABELS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 const starFormat = new Intl.NumberFormat("en-US");
+
+function formatCalendarDate(date: string) {
+  const [year, month, day] = date.split("-").map(Number);
+  return `${day} ${MONTH_LABELS[month - 1] ?? ""} ${year}`;
+}
 
 type Phase = "idle" | "armed" | "shown";
 
@@ -333,7 +342,7 @@ function buildDayLabel(
     day.count === null
       ? copy.unavailable
       : `${day.count} ${day.count === 1 ? copy.contribution : copy.contributions}`;
-  const date = dateFormat.format(new Date(`${day.date}T00:00:00Z`));
+  const date = formatCalendarDate(day.date);
   const activity = `${date}: ${count}`;
   return { activity, ariaLabel: activity, repositories: null };
 }
@@ -535,7 +544,7 @@ function GitHubCalendarView({
         date,
         column,
         span: Math.max(1, nextColumn - column),
-        label: monthFormat.format(new Date(`${date}T00:00:00Z`)),
+        label: MONTH_LABELS[Number(date.slice(5, 7)) - 1] ?? "",
       };
     });
     return { leadingColumns, items };
