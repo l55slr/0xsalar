@@ -5,7 +5,7 @@ export interface ProjectItem {
   previewImage?: string;
 }
 
-export type PlatformKind = "github" | "x" | "email";
+export type PlatformKind = "github" | "x" | "npm" | "email";
 
 export interface PlatformLink {
   name: string;
@@ -30,6 +30,12 @@ export const siteConfig = {
 
   projects: [
     {
+      title: "Novika",
+      url: "https://novikapkg.vercel.app",
+      description:
+        "tests npm dependency updates.",
+    },
+    {
       title: "0xsalar",
       url: "https://0xsalar.vercel.app",
       description:
@@ -47,6 +53,11 @@ export const siteConfig = {
       name: "X (Twitter)",
       url: "https://x.com/0xsalar_",
       icon: "x",
+    },
+    {
+      name: "npm",
+      url: "https://www.npmjs.com/~0xsalar",
+      icon: "npm",
     },
     {
       name: "Email",

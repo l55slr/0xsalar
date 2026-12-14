@@ -65,6 +65,33 @@ function PlatformSvg({ kind }: { kind: PlatformKind }) {
     );
   }
 
+  if (kind === "npm") {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="31"
+        height="18"
+        viewBox="0 0 36 18"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+        className="block h-[17px] w-[30px]"
+      >
+        <text
+          x="18"
+          y="14"
+          fill="currentColor"
+          fontFamily="sans-serif"
+          fontSize="15"
+          fontWeight="700"
+          textAnchor="middle"
+        >
+          npm
+        </text>
+      </svg>
+    );
+  }
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
