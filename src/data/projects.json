@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Swizzle",
+    "url": "https://github.com/l55slr/swizzle",
+    "description": "terminal emulator, built from scratch in C."
+  },
+  {
+    "title": "Novika",
+    "url": "https://novikapkg.vercel.app",
+    "description": "tests npm dependency updates."
+  },
+  {
+    "title": "0xsalar",
+    "url": "https://0xsalar.vercel.app",
+    "description": "Minimalist personal website built with Next.js and TypeScript."
+  }
+]

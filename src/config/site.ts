@@ -1,3 +1,5 @@
+import projects from "@/data/projects.json";
+
 export interface ProjectItem {
   title: string;
   url: string;
@@ -28,20 +30,7 @@ export const siteConfig = {
     suffix: " a software engineer who builds almost anything that comes to mind",
   },
 
-  projects: [
-    {
-      title: "Novika",
-      url: "https://novikapkg.vercel.app",
-      description:
-        "tests npm dependency updates.",
-    },
-    {
-      title: "0xsalar",
-      url: "https://0xsalar.vercel.app",
-      description:
-        "Minimalist personal website built with Next.js and TypeScript.",
-    },
-  ] satisfies ProjectItem[],
+  projects: projects satisfies ProjectItem[],
 
   platforms: [
     {
