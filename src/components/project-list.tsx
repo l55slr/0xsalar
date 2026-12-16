@@ -57,6 +57,15 @@ function isGitHubUrl(url: string): boolean {
   return domain === "github.com" || domain.endsWith(".github.com");
 }
 
+function isSameOriginUrl(url: string): boolean {
+  try {
+    return new URL(url, window.location.href).origin === window.location.origin;
+  } catch {
+    // Fail closed: an invalid URL should never be embedded as a live preview.
+    return true;
+  }
+}
+
 export function ProjectList({ projects }: { projects: ProjectItem[] }) {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [renderedProject, setRenderedProject] = useState<ProjectItem | null>(
@@ -260,7 +269,10 @@ export function ProjectList({ projects }: { projects: ProjectItem[] }) {
   const allowPreview = canHover && !prefersReducedMotion;
   const previewItem = allowPreview ? renderedProject : null;
   const showLiveSite =
-    previewItem && !isGitHubUrl(previewItem.url) && !previewItem.previewImage;
+    previewItem &&
+    !isGitHubUrl(previewItem.url) &&
+    !previewItem.previewImage &&
+    !isSameOriginUrl(previewItem.url);
 
   return (
     <>

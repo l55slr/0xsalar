@@ -1,66 +1,72 @@
 import { cacheLife } from "next/cache";
 import type { ContributionDay } from "@/components/ui/github-map";
 
-interface GitHubContributionsApiResponse {
-  contributions?: Array<{
-    date: string;
-    count: number;
-    level?: number;
-  }>;
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-/**
- * Generates an empty 365-day UTC contribution array as a safe fallback
- * when the GitHub contributions API is unreachable.
- */
-function buildEmptyYear(): ContributionDay[] {
-  const days: ContributionDay[] = [];
-  const today = new Date();
-  const start = new Date(
-    Date.UTC(today.getUTCFullYear() - 1, today.getUTCMonth(), today.getUTCDate())
-  );
+function isValidContributionDay(
+  value: unknown,
+): value is { date: string; count: number } {
+  if (!isRecord(value)) return false;
 
-  for (let i = 0; i <= 365; i++) {
-    const d = new Date(start.getTime() + i * 86_400_000);
-    days.push({
-      date: d.toISOString().slice(0, 10),
-      count: 0,
-    });
+  const { date, count } = value;
+  if (
+    typeof date !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    typeof count !== "number" ||
+    !Number.isSafeInteger(count) ||
+    count < 0
+  ) {
+    return false;
   }
+
+  const timestamp = Date.parse(`${date}T00:00:00Z`);
+  return (
+    Number.isFinite(timestamp) &&
+    new Date(timestamp).toISOString().slice(0, 10) === date
+  );
+}
+
+function parseContributions(value: unknown): ContributionDay[] | null {
+  if (!Array.isArray(value) || value.length === 0) return null;
+
+  const days: ContributionDay[] = [];
+  const seenDates = new Set<string>();
+  for (const entry of value) {
+    if (!isValidContributionDay(entry) || seenDates.has(entry.date)) {
+      return null;
+    }
+    seenDates.add(entry.date);
+    days.push({ date: entry.date, count: entry.count });
+  }
+
   return days;
 }
 
 /**
  * Fetches the last year of public GitHub contributions for a username.
- * Cached for 1 hour via Next.js fetch revalidation.
+ * Returns null when the upstream service fails or returns malformed data.
  */
 export async function getGitHubContributions(
-  username: string
-): Promise<ContributionDay[]> {
+  username: string,
+): Promise<ContributionDay[] | null> {
   "use cache";
   cacheLife("hours");
 
-  if (!username) return buildEmptyYear();
+  if (!username) return null;
 
   try {
     const res = await fetch(
-      `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`
+      `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
     );
 
-    if (!res.ok) {
-      return buildEmptyYear();
-    }
+    if (!res.ok) return null;
 
-    const json = (await res.json()) as GitHubContributionsApiResponse;
-    if (!Array.isArray(json.contributions) || json.contributions.length === 0) {
-      return buildEmptyYear();
-    }
-
-    return json.contributions.map((day) => ({
-      date: day.date,
-      count: Math.max(0, Math.floor(day.count || 0)),
-    }));
+    const payload: unknown = await res.json();
+    if (!isRecord(payload)) return null;
+    return parseContributions(payload.contributions);
   } catch {
-    return buildEmptyYear();
+    return null;
   }
 }

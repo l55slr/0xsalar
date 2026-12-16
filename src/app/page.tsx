@@ -8,6 +8,13 @@ import { getGitHubContributions } from "@/lib/github";
 
 async function GitHubHeatmapSection() {
   const contributions = await getGitHubContributions(siteConfig.githubUsername);
+  if (!contributions) {
+    return (
+      <p role="status" className="py-8 text-center text-xs text-muted-foreground">
+        GitHub contribution data is currently unavailable.
+      </p>
+    );
+  }
   return <GitHubCalendar data={contributions} minWeeks={53} />;
 }
 

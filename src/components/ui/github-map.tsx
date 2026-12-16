@@ -137,7 +137,7 @@ const DEFAULT_COLORS: readonly string[] = [
 const DEFAULT_LABELS: Required<GitHubCalendarLabels> = {
   calendarLabel: "Daily GitHub contributions",
   keyboardHint:
-    "Use arrow keys to explore days. Left and right move by week. Home and End move to the first and last week in a row. Control Home and Control End move to the first and last day.",
+    "Use arrow keys to explore days. Left and right move by week; up and down move by day. Home and End move to the first and last day of the current week. Control Home and Control End move to the first and last day.",
   less: "Less",
   more: "More",
   legend: "0, 1, 2, 3, 4+ contributions",
@@ -783,8 +783,9 @@ function GitHubCalendarView({
       if (!hit) return;
       const { index } = hit;
       const row = index % 7;
-      const rowStart = row < calendar.firstIndex ? row + 7 : row;
-      const rowEnd = calendar.lastIndex - ((calendar.lastIndex - row) % 7);
+      const weekStart = Math.floor(index / 7) * 7;
+      const weekFirstIndex = Math.max(weekStart, calendar.firstIndex);
+      const weekLastIndex = Math.min(weekStart + 6, calendar.lastIndex);
       let next: number;
       switch (event.key) {
         case "ArrowLeft":
@@ -800,10 +801,10 @@ function GitHubCalendarView({
           next = row < 6 ? index + 1 : index;
           break;
         case "Home":
-          next = event.ctrlKey ? calendar.firstIndex : rowStart;
+          next = event.ctrlKey ? calendar.firstIndex : weekFirstIndex;
           break;
         case "End":
-          next = event.ctrlKey ? calendar.lastIndex : rowEnd;
+          next = event.ctrlKey ? calendar.lastIndex : weekLastIndex;
           break;
         default:
           return;
